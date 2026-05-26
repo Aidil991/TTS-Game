@@ -1,0 +1,46 @@
+<ion-content fullscreen>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="level">Level {{ currentLevel }}</div>
+      <div class="progress">{{progress}}%</div>
+    </div>
+
+    <!-- GRID -->
+    <div class="top">
+      <div class="grid">
+        <div *ngFor="let row of grid" class="row">
+          <div *ngFor="let cell of row" class="cell" [class.empty]="!cell.letter" [class.blink]="cell.isBlink"
+            [class.active]="cell.row === selectedRow && cell.col === selectedCol" (click)="selectCell(cell)">
+            {{ cell.userInput || '' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 🔥 PINDAHKAN KE SINI -->
+  <div class="bottom">
+    <div class="question-bar">
+      <button (click)="prevQuestion()">‹</button>
+      <span>{{questions[currentQuestionIndex]?.clue}}</span>
+      <button (click)="nextQuestion()">›</button>
+    </div>
+
+    <div class="actions">
+      <button (click)="hint()">💡</button>
+      <button (click)="checkAll()">✔</button>
+    </div>
+
+    <div class="keyboard">
+      <button *ngFor="let k of keyboard" (click)="inputLetter(k)">
+        {{k}}
+      </button>
+      <button class="wide" (click)="backspace()">⌫</button>
+    </div>
+  </div>
+
+</ion-content>

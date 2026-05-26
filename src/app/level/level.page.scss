@@ -1,0 +1,50 @@
+:host {
+    ion-content {
+        --background: linear-gradient(to bottom, #121263, #2680bb);
+    }
+}
+
+.level-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+.level-box {
+    background: linear-gradient(145deg, #2dd4bf, #14b8a6);
+    border-radius: 10px;
+    height: 90px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    color: #0f172a;
+    position: relative;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.locked {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.level-number {
+    font-size: 22px;
+}
+
+.level-progress {
+    font-size: 14px;
+}
+
+.check {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 16px;
+    color: green;
+}

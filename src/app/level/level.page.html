@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Level</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="level-container">
+
+    <div class="level-box" *ngFor="let lvl of levelList" [class.locked]="!isUnlocked(lvl)"
+      (click)="isUnlocked(lvl) && openLevel(lvl)">
+      <div class="level-number">
+        {{ lvl }}
+      </div>
+      <div class="level-progress">
+        {{ getCompletion(lvl) }}%
+      </div>
+
+      <div *ngIf="isFinished(lvl)" class="check">
+        ✔
+      </div>
+    </div>
+
+  </div>
+</ion-content>

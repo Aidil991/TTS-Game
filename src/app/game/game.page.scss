@@ -1,0 +1,257 @@
+ion-content {
+    --background: linear-gradient(135deg, #5f3dc4, #6741d9);
+    --overflow: hidden;
+}
+
+/* ROOT */
+.container {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ================= HEADER ================= */
+.header {
+    height: 60px;
+    min-height: 60px;
+    padding: env(safe-area-inset-top) 14px 0 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: white;
+    font-weight: bold;
+
+    z-index: 10;
+}
+
+.level,
+.progress {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: clamp(14px, 2vw, 18px);
+}
+
+/* ================= GRID AREA ================= */
+.top {
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow: hidden;
+
+    padding:
+        10px 10px calc(270px + env(safe-area-inset-bottom)) 10px;
+}
+
+/* GRID */
+.grid {
+    display: inline-block;
+    transform-origin: top center;
+    max-width: 100%;
+}
+
+/* ROW */
+.row {
+    display: flex;
+    justify-content: center;
+}
+
+/* CELL RESPONSIVE */
+.cell {
+    width: min(8vw, 42px);
+    height: min(8vw, 42px);
+
+    margin: min(0.8vw, 4px);
+
+    background: white;
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(14px, 4vw, 22px);
+    font-weight: bold;
+
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+
+    box-sizing: border-box;
+}
+
+/* EMPTY */
+.cell.empty {
+    visibility: hidden;
+}
+
+/* ACTIVE */
+.cell.active {
+    border: 2px solid yellow;
+    background: #fff3a0;
+}
+
+/* CORRECT */
+.cell.correct {
+    background: #b2f2bb;
+    color: #111 !important;
+}
+
+/* WRONG */
+.cell.blink {
+    background: red !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+}
+
+/* ================= BOTTOM PANEL ================= */
+.bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: #f2f2f2;
+
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+
+    padding:
+        10px 12px calc(10px + env(safe-area-inset-bottom)) 12px;
+
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
+
+    z-index: 999;
+}
+
+/* QUESTION */
+.question-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ececec;
+
+    padding: 10px;
+    border-radius: 12px;
+
+    margin-bottom: 10px;
+}
+
+.question-bar span {
+    flex: 1;
+    text-align: center;
+
+    color: #111 !important;
+    font-weight: bold;
+
+    font-size: clamp(14px, 3.5vw, 24px);
+
+    padding: 0 8px;
+}
+
+.question-bar button {
+    background: transparent;
+    border: none;
+
+    color: #111 !important;
+
+    font-size: clamp(18px, 5vw, 28px);
+
+    min-width: 32px;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.actions button {
+    flex: 1;
+
+    padding: 12px 0;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: clamp(18px, 4vw, 24px);
+
+    background: #ddd;
+    color: #111 !important;
+}
+
+/* ================= KEYBOARD ================= */
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+}
+
+.keyboard button {
+    min-height: clamp(38px, 6vw, 52px);
+
+    border: none;
+    border-radius: 10px;
+
+    background: #3f51b5;
+    color: white !important;
+
+    font-size: clamp(14px, 3vw, 20px);
+    font-weight: bold;
+
+    padding: 0;
+}
+
+/* BACKSPACE */
+.keyboard .wide {
+    grid-column: span 2;
+}
+
+/* ================= SMALL DEVICE ================= */
+@media (max-height: 700px) {
+    .top {
+        padding-bottom: calc(240px + env(safe-area-inset-bottom));
+    }
+
+    .cell {
+        width: min(7vw, 36px);
+        height: min(7vw, 36px);
+    }
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+    .top {
+        padding-bottom: 320px;
+    }
+
+    .cell {
+        width: min(5vw, 52px);
+        height: min(5vw, 52px);
+    }
+
+    .keyboard {
+        gap: 10px;
+    }
+}
+
+/* ================= SAFE ================= */
+.bottom,
+.question-bar,
+.actions button,
+.keyboard button,
+.cell {
+    color-scheme: light;
+}
+
+button:focus {
+    outline: none;
+}
